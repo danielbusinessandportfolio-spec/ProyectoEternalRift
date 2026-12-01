@@ -7,6 +7,7 @@ export default defineConfig({
     // ============================
     // Plugins
     // ============================
+
     plugins: [
         react(),
     ],
@@ -14,31 +15,26 @@ export default defineConfig({
     // ============================
     // Ruta base del proyecto
     // ============================
+
     base: "/",
 
     // ============================
     // Alias para importaciones
     // ============================
+
     resolve: {
         alias: {
 
-            // Apunta a la carpeta src
             "@": path.resolve(__dirname, "./src"),
 
-            // Apunta a la carpeta dir
-            "#": path.resolve(__dirname, "./dist"),
-
-            // Ejemplos adicionales:
-            // "@components": path.resolve(__dirname, "./src/components"),
-            // "@controllers": path.resolve(__dirname, "./src/controllers"),
-            // "@styles": path.resolve(__dirname, "./src/styles"),
-            // "@assets": path.resolve(__dirname, "./src/assets"),
+            "#": path.resolve(__dirname, "./public"),
         },
     },
 
     // ============================
     // Servidor de desarrollo
     // ============================
+
     server: {
         host: true,
 
@@ -51,6 +47,7 @@ export default defineConfig({
     // ============================
     // Configuración de compilación
     // ============================
+
     build: {
         outDir: "dist",
         sourcemap: false,
