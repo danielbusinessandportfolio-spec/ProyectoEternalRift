@@ -1,0 +1,20 @@
+.carousel-container-info-text {
+    white-space: pre-wrap;
+    word-spacing: normal;
+    letter-spacing: normal;
+}
+
+.purple-glow {
+    position: relative;
+    color: #7dd3fc;
+}
+
+.purple-glow::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgba(125, 211, 252, 0.75);
+    filter: blur(24px);
+    z-index: -1;
+}

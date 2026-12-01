@@ -1,0 +1,32 @@
+/* ============================= */
+/* ARCANE TEXT REVEAL SYSTEM */
+/* ============================= */
+
+.arcane-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: arcaneBlink 1s infinite;
+}
+
+@keyframes arcaneBlink {
+    0%, 50% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+.arcane-highlight {
+    color: #a855f7;
+    animation: arcaneFadeToNormal 1.5s ease forwards;
+}
+
+@keyframes arcaneFadeToNormal {
+    from {
+        color: #a855f7;
+    }
+    to {
+        color: #e5e7eb;
+    }
+}

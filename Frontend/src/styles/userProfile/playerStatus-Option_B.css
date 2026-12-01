@@ -1,0 +1,52 @@
+/* ========================================
+   STATE BOX
+   ======================================== */
+.state-container {
+
+    position: relative;
+
+    width: 25vw;
+    height: 35vh;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 0.5vw;
+
+    background: hsl(0, 0%, 15%);
+
+}
+
+.box-state {
+
+    position: relative;
+
+    width: 25vw;
+    height: 8.75vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.2vw;
+    font-weight: 600;
+
+    transition: transform 0.2s ease,
+                color 0.2s ease;
+
+    cursor: pointer;
+
+    /* background: red; */
+}
+
+.box-state:hover {
+
+    transform: scale(1.025);
+    color: #ffffff;
+}
+
+.box-state:active {
+
+    transform: scale(0.95);
+}

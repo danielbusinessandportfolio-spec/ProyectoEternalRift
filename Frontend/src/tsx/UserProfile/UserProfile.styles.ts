@@ -1,0 +1,9 @@
+import "../../styles/userProfile/Dashboard-Left.css"
+import "../../styles/userProfile/Dashboard-Right.css"
+import "../../styles/userProfile/match-found.css"
+import "../../styles/userProfile/playerStatus-Option_B.css"
+import "@/styles/userProfile/UserProfile.css"
+import "../../styles/userProfile/UserProfile.css"
+import "../../styles/userProfile/MatchHistory.css"
+import "@/styles/userProfile/Dashboard-Left.PlayerStatus.css";
+import "@/styles/MatchResult/Result.css"

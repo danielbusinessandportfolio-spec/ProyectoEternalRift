@@ -1,0 +1,111 @@
+.matchFound-panel{
+
+    position: fixed;
+
+    width: 30vw;
+    height: 30vh;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 1vw;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 3vh;
+
+    z-index: 1000;
+
+    background: hsl(0, 0%, 20%);
+}
+
+.matchFound-title{
+
+    margin-top: 12.5%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 2vw;
+    font-weight: bold;
+
+    letter-spacing: 0.1vw;
+
+    color: #ffffff;
+}
+
+.matchFound-button{
+
+    position: relative;
+
+    width: 12vw;
+    height: 6vh;
+
+    margin-top: 7.5%;
+
+    border: none;
+
+    border-radius: 0.5vw;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 1vw;
+    font-weight: bold;
+
+    letter-spacing: 0.05vw;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+
+    color: white;
+
+    background: hsl(0, 0%, 15%);
+}
+
+.matchFound-button:hover{
+
+    transform: scale(1.05);
+
+    opacity: 0.9;
+}
+
+.matchFound-button:active{
+
+    transform: scale(0.97);
+}
+
+.matchFound-overlay{
+
+    position: fixed;
+
+    width: 100vw;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    z-index: 999;
+
+    backdrop-filter: blur(0.3vw);
+
+    background: rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    // ============================
+    // Configuración de TypeScript
+    // ============================
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    // ============================
+    // Alias de rutas
+    // ============================
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "#/*": ["dist/*"]
+
+      // Ejemplos:
+      // "@components/*": ["src/components/*"],
+      // "@controllers/*": ["src/controllers/*"],
+      // "@assets/*": ["src/assets/*"],
+      // "@styles/*": ["src/styles/*"]
+    },
+
+    // ============================
+    // Configuración para Vite
+    // ============================
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    // ============================
+    // Reglas de TypeScript
+    // ============================
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // Evita advertencias de futuras versiones
+    "ignoreDeprecations": "6.0"
+  },
+
+  // ============================
+  // Carpetas incluidas
+  // ============================
+  "include": [
+    "src",
+    "dist"
+  ]
+}

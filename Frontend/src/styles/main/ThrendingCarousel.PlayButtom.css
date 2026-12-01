@@ -1,0 +1,88 @@
+.carousel-container-bottom {
+    position: absolute;
+
+    width: 15vw;
+    height: 10vh;
+
+    right: 15vw;
+    bottom: 15vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 0.75vw;
+
+    background: linear-gradient(
+        180deg,
+        hsl(0, 0%, 20%),
+        hsl(0, 0%, 10%)
+    );
+
+    border: 0.15vw solid hsla(0, 0%, 100%, 0.25);
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 2.5vw;
+    font-weight: 700;
+    letter-spacing: 0.08vw;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    user-select: none;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        color 0.2s ease;
+
+    z-index: 100;
+}
+
+.carousel-container-bottom::before {
+    content: "";
+
+    position: absolute;
+
+    width: 30%;
+    height: 250%;
+
+    left: -40%;
+    top: -75%;
+
+    background: rgba(255, 255, 255, 0.25);
+
+    transform: rotate(25deg);
+
+    transition: left 0.4s ease;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+.carousel-container-bottom:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+
+    color: hsl(280, 100%, 75%);
+}
+
+.carousel-container-bottom:hover::before {
+    left: 130%;
+}
+
+.carousel-container-bottom:active {
+    transform: scale(0.95);
+}
+
+.carousel-container-bottom:focus {
+    outline: none;
+}
+
+.carousel-container-bottom.selected {
+    color: hsl(280, 100%, 75%);
+}

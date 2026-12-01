@@ -1,0 +1,45 @@
+.ranking-grid_column-a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    /* background: red; */
+}
+
+.ranking-title {
+    position: relative;
+
+    height: 50%;
+
+    display: flex;
+    align-items: flex-end;
+
+    margin-left: 5%;
+
+    font-family: Arial, sans-serif;
+    font-size: 2vw;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    /* background: red; */
+}
+
+.ranking-subtitle {
+    position: relative;
+
+    height: 40%;
+
+    display: flex;
+    align-items: center;
+
+    margin-left: 5%;
+
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    /* background: blue; */
+}

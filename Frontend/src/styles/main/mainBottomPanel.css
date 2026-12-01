@@ -1,0 +1,15 @@
+.dashboard-bottom-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template-columns: 6fr 6fr 6fr;
+
+    gap: 1vw;
+    padding: 1vw;
+
+    box-sizing: border-box;
+    
+    /* background: red; */
+}

@@ -1,0 +1,26 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ROOT NO NECESITA FLEX */
+#root {
+    display: block;
+}
+
+/* APP LAYOUT */
+.app-content {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+}

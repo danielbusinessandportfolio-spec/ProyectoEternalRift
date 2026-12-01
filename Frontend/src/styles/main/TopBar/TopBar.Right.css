@@ -1,0 +1,73 @@
+/* =========================
+   RIGHT CONTAINER BASE
+   ========================= */
+.right-container {
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 15vw;
+    height: 100%;
+    margin-left: auto;
+
+    background-color: hsl(0, 0%, 10%);
+    border: none;
+
+    color: white;
+    font-size: 2vw;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+}
+
+/* =========================
+   FONDO ANIMADO
+   ========================= */
+.right-container::before {
+
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 100%;
+
+    background-color: hsl(0, 0%, 20%);
+    transition: width 0.2s ease;
+
+    z-index: 1;
+}
+
+/* =========================
+   TEXTO
+   ========================= */
+.right-container span {
+
+    position: relative;
+    z-index: 2;
+
+    transition: color 0.2s ease;
+}
+
+/* =========================
+   HOVER: FONDO
+   ========================= */
+.right-container:hover::before {
+
+    width: 100%;
+}
+
+/* =========================
+   HOVER: TEXTO
+   ========================= */
+.right-container:hover span {
+
+    color: #c084fc;
+}

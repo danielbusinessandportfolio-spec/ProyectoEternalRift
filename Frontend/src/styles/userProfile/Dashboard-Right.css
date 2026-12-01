@@ -1,0 +1,187 @@
+.startMatch-text_A {
+
+    position: relative;
+
+    width: 30vw;
+    height: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 2vw;
+    font-weight: 700;
+
+    color: white;
+    /* background: red; */
+}
+
+.startMatch-text_B {
+
+    position: relative;
+
+    width: 20vw;
+    height: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 700;
+
+    color: white;
+    /* background: red; */
+}
+
+/* Logo Circular*/
+/* Logo Circular*/
+/* Logo Circular*/
+
+.startMatch-image {
+    position: relative;
+
+    width: 20vw;
+    height: 20vw;
+
+    margin-top: 2.5%;
+
+    border-radius: 50%;
+    overflow: hidden; /* 👈 esto evita que se salga */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: hsl(0, 0%, 20%);
+}
+
+.startMatch-image img {
+    width: 70%;
+    height: 70%;
+
+    object-fit: cover; /* 👈 ajusta sin deformar */
+    display: block;
+}
+
+/* Botton buscar partida */
+/* Botton buscar partida */
+/* Botton buscar partida */
+
+.inqueue-actions {
+
+    position: relative;
+
+    width: 15vw;
+    height: 7.5vh;
+
+    margin-top: 2.5%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1vw;
+    font-weight: 700;
+
+    color: white;
+
+    border: 0.15vw solid hsl(0, 0%, 30%);
+
+    background: hsl(0, 0%, 20%);
+
+}
+
+.inqueue-actions:hover {
+
+    cursor: pointer;
+
+    background: hsl(0, 0%, 20%);
+
+    border: 0.15vw solid hsl(0, 0%, 45%);
+
+    transition:
+        background 0.2s ease,
+        border 0.2s ease,
+        transform 0.2s ease;
+}
+
+.inqueue-actions:active {
+
+    background: hsl(0, 0%, 30%);
+
+    border: 0.15vw solid hsl(0, 0%, 55%);
+
+    transform: scale(1.1);
+}
+
+.carousel-button {
+    position: absolute;
+
+    width: 4vw;
+    height: 6vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+
+    border-radius: 1vw;
+
+    background: hsl(0, 0%, 50%, 0.25);
+
+    color: white;
+    font-size: 1vw;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+    z-index: 10;
+}
+
+.carousel-button.left {
+    margin-right: 30%;
+
+}
+
+.carousel-button.right {
+    margin-left: 30%;
+}
+
+.carousel-button:hover {
+    transform: scale(1.1);
+
+    background: rgba(40, 40, 40, 0.8);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-button:active {
+    transform: scale(0.95);
+}
+
+.player-panel {
+    width: 25%;
+    height: 3vw;
+
+    margin-top: 2vw;
+
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-panel-name {
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5vw;
+    font-weight: 600;
+
+    color: white;
+}

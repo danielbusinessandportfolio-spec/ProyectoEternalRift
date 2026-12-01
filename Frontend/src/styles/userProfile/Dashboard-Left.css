@@ -1,0 +1,410 @@
+.player-dashboard{
+
+    position: relative;
+
+    width: 27.5vw;
+    height: calc(100vh - 7.5vh);
+
+    background: hsl(0, 0%, 20%);
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.player-profile {
+    position: relative;
+
+    width: 25vw;
+    height: 15vh;
+
+    margin-top: 5%;
+
+    display: grid;
+    grid-template-columns: 3fr 5fr 3fr;
+
+    background: hsl(0, 0%, 12%);
+    border-radius: 0.75vw;
+
+    overflow: hidden;
+}
+
+/*-------LEFT-------*/
+/*-------LEFT-------*/
+.player-profile > .left {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    justify-self: center;
+    align-self: center;
+
+    /*background: red;*/
+}
+
+.playerProfilePicture {
+    width: 5vw;
+    height: 10vh;
+
+    background: hsl(0, 0%, 20%);
+    border-radius: 50%;
+}
+
+/*-------CENTER-------*/
+/*-------CENTER-------*/
+.player-profile .center {
+    width: 100%;
+    height: 100%;
+
+    padding: 1vw;
+    
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr;
+
+    /*background: red;*/
+}
+
+.center > :nth-child(1) {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1.5vw;
+    font-weight: 700;
+
+    /*background: green;*/
+}
+
+.center > :nth-child(2) {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1vw;
+    font-weight: 700;
+
+    /*background: blue;*/
+}
+
+.center > :nth-child(3) {
+    width: 100%;
+    height: 80%;
+    
+    display: flex;
+    align-items: center;     /* Centrado vertical */
+
+    background: hsl(0, 0%, 20%);
+}
+
+.center > :nth-child(4) {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;     /* Centrado vertical */
+
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1vw;
+    font-weight: 500;
+
+    /* background: blueviolet; */
+}
+
+.xp-bar {
+    width: 100%;
+    height: 100%;
+
+    background: hsl(0, 0%, 13%);
+    border-radius: 1vw;
+    overflow: hidden;
+}
+
+.xp-fill {
+    width: 64%; /* progreso */
+    height: 100%;
+
+    left: 0;
+
+    background: hsl(0, 0%, 100%);
+    border-radius: 1vw;
+}
+
+/*-------RIGHT-------*/
+/*-------RIGHT-------*/
+/*-------RIGHT-------*/
+.player-profile > .right {
+    width: 100%;
+    height: 100%;
+
+    padding: 1vw;
+
+    display: grid;
+    grid-template-rows: 5fr 2fr;
+
+    justify-items: center;
+    align-items: center;
+}
+
+.right > :nth-child(1) {
+    width: 100%;
+    height: 100%;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    /*background: green;*/
+}
+
+.right > :nth-child(2) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 1vw;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+
+    /*background: blue;*/
+}
+
+
+
+
+
+
+
+
+
+.rewards-container {
+    position: relative;
+
+    margin-top: 2.5%;
+
+    width: 25vw;
+    height: 15vh;
+
+    background: hsl(0, 0%, 12.5%);
+    border-radius: 0.5vw;
+
+    display: flex;
+    align-items: center;     /* Centrado vertical */
+}
+
+.rewards-icon {
+
+    position: fixed;
+
+    width: 5vw;
+    height: 10vh;
+
+    margin-left: 1.5vw;
+
+    border-radius: 4vw;
+
+    background: hsl(0, 0%, 20%);
+
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 3vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.rewards-info {
+
+    position: fixed;
+
+    width: 9vw;
+    height: 10vh;
+
+    margin-left: 8vw;
+
+    display: flex;
+
+    /* background: red; */
+}
+
+.rewards-info-ico {
+
+    position: fixed;
+
+    width: 9vw;
+    height: 2vh;
+
+    margin-top: 4.5vh;
+
+    display: flex;
+    align-items: center;
+
+    border-radius: 1vw;
+
+    background: hsl(0, 0%, 20%);
+
+    overflow: hidden; /* importante */
+}
+
+.rewards-info-text_A {
+    font-family: Arial, sans-serif;
+    font-weight: 600; /* Semi Bold */
+}
+
+.rewards-info-icoSlider {
+
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 1vw;
+
+    transition: width 0.3s ease;
+
+    background: white;
+}
+
+.rewards-info-text_B {
+
+    position: fixed;
+
+    width: 9vw;
+    height: 3vh;
+
+    margin-top: 7vh;
+
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    font-size: 1vw;
+
+    display: flex;
+
+    align-items: center;     /* Vertical */
+    text-align: center;
+
+    /* background: blue; */
+}
+
+.rewards-image{
+
+    position: fixed;
+
+    width: 5vw;
+    height: 10vh;
+
+    margin-left: 18.5vw;
+
+    border-radius: 0.5vw;
+
+    background: hsl(0, 0%, 20%);
+}
+
+.playerStatsPanel {
+
+    position: relative;
+
+    width: 25vw;
+
+    height: 15vh;
+
+    margin-top: 2.5%;
+
+    display: flex;
+
+    gap: 0.5vw;
+
+    box-sizing: border-box;
+
+    /* background-color: red */
+
+}
+
+.statCard {
+
+    flex: 1;
+
+    width: 5vw;
+
+    height: 100%;
+
+    background: hsl(0, 0%, 12%);
+
+    border-radius: 0.75vw;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 0.5vh;
+}
+
+.statCard-Image{
+    
+    width: 2vw;
+    height: 4vh;
+
+    margin-top: 5%;
+
+    /*background: hsl(0, 0%, 20%); */
+}
+
+.statCard-Image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.statCard-Statistics{
+
+    width: 2vw;
+    height: 4vh;
+
+    font-size: 1vw;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    /* background: hsl(0, 0%, 20%); */
+}
+
+.statCard-Text {
+
+    min-height: 2.5vh;
+
+    font-size: 0.6125vw;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    /*background: #ff0000; */
+
+}

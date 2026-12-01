@@ -1,0 +1,66 @@
+interface Props {
+    banners: string[];
+    currentBanner: number;
+    setCurrentBanner: React.Dispatch<React.SetStateAction<number>>;
+}
+
+export default function LoginCarousel({
+    banners,
+    currentBanner,
+    setCurrentBanner,
+}: Props) {
+    return (
+        <div className="dashboard-left">
+
+            <div className="dashboard-left-image">
+
+                <img
+                    src={banners[currentBanner]}
+                    alt="Faction"
+                    className="dashboard-left-image__img"
+                />
+
+                <button
+                    type="button"
+                    className="login-carousel-arrow login-carousel-arrow-left"
+                    onClick={() =>
+                        setCurrentBanner(
+                            (prev) => (prev - 1 + banners.length) % banners.length
+                        )
+                    }
+                >
+                    ❮
+                </button>
+
+                <button
+                    type="button"
+                    className="login-carousel-arrow login-carousel-arrow-right"
+                    onClick={() =>
+                        setCurrentBanner(
+                            (prev) => (prev + 1) % banners.length
+                        )
+                    }
+                >
+                    ❯
+                </button>
+
+                <div className="carousel-dots">
+                    {banners.map((_, index) => (
+                        <button
+                            key={index}
+                            type="button"
+                            className={`carousel-dot ${
+                                index === currentBanner
+                                    ? "carousel-dot--active"
+                                    : ""
+                            }`}
+                            onClick={() => setCurrentBanner(index)}
+                        />
+                    ))}
+                </div>
+
+            </div>
+
+        </div>
+    );
+}

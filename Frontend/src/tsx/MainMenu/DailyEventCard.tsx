@@ -1,0 +1,57 @@
+import { EVENT_CONFIG } from "./data/Events";
+
+type Props = {
+    event: {
+        event_number: number;
+        event_date: string;
+    };
+    now: number;
+};
+
+function formatTime(ms: number) {
+    if (ms <= 0) return "00:00:00";
+
+    const totalSeconds = Math.floor(ms / 1000);
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+export default function DailyEventCard({ event, now }: Props) {
+
+    const eventTime = new Date(
+        event.event_date + "T23:59:59"
+    ).getTime();
+
+    const remaining = eventTime - now;
+
+    const eventData = EVENT_CONFIG[event.event_number];
+
+    return (
+        <div className="left-bottom-box">
+
+            <div className="left-bottom-box-img">
+                <img
+                    src={eventData?.image}
+                    alt={eventData?.name}
+                />
+            </div>
+
+            <div className="left-bottom-box-info">
+
+                <div className="left-bottom-box-text">
+                    {eventData?.name ?? "Evento desconocido"}
+                </div>
+
+                <div className="left-bottom-box-number">
+                    {formatTime(remaining)}
+                </div>
+
+            </div>
+
+        </div>
+    );
+}

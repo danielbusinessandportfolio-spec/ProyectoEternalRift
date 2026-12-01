@@ -1,0 +1,120 @@
+html, body, #root {
+    height: 100%;
+    margin: 0;
+}
+
+.dashboard-main-template {
+    width: 100vw;
+    height: calc(100vh - 7.5vh);
+    background: hsl(0, 0%, 13.5%);
+}
+
+.main-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 6fr 3fr;
+}
+
+.dashboard-top-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.dashboard-bottom-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-root {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.carousel-container-info {
+    position: absolute;
+    width: 50%;
+    height: 25%;
+    left: 10%;
+    top: 10%;
+}
+
+.carousel-container-info-title {
+    position: relative;
+    width: calc(100% - 10%);
+    height: 40%;
+    left: 5%;
+
+    display: flex;
+    align-items: flex-end;
+
+    font-size: 2vw;
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+
+    animation: infoColorBlue 2s ease-in-out forwards;
+}
+
+@keyframes infoColorBlue {
+    0% {
+        color: #ffffff;
+        opacity: 0.6;
+        transform: translateY(6px);
+    }
+
+    50% {
+        color: hsl(213, 94%, 87%);
+        opacity: 0.85;
+        transform: translateY(3px);
+    }
+
+    100% {
+        color: hsl(213, 94%, 80%);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carousel-container-info-text {
+    position: relative;
+    width: calc(100% - 10%);
+    height: 60%;
+    left: 5%;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 1.25vw;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    color: white;
+}
+
+.carousel-char {
+    color: white;
+    transition: color 0.1s linear;
+}
+
+.carousel-char-active {
+    color: hsl(280, 100%, 75%);
+}

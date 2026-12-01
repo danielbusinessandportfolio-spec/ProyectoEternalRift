@@ -1,0 +1,52 @@
+.carousel-dots {
+    position: absolute;
+
+    width: 10%;
+    height: 5%;
+
+    bottom: 7.5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75vw;
+
+    z-index: 10;
+
+    /* background: red; */
+}
+
+.carousel-dot {
+    width: 1.5vw;
+    height: 1.5vw;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+
+    transform: scale(1.15);
+}
+
+.carousel-dot--active {
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0.75vw rgba(200, 170, 110, 0.6);
+
+    transform: scale(1.25);
+}

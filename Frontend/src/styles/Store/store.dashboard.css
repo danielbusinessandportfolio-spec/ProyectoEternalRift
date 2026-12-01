@@ -1,0 +1,51 @@
+.dashboard-store {
+    
+    width: 100%;
+    height: calc(100% - 7.5vh);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: hsl(0, 0%, 20%);
+}
+
+/* ===================== */
+/* GRID PRINCIPAL */
+/* ===================== */
+.store-grid {
+    display: grid;
+    grid-template-rows: 60vh 40vh;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===================== */
+/* TOP SECTION (AHORA GRID REAL) */
+/* ===================== */
+
+.store-top {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* background: red; */
+}
+/* ===================== */
+/* BOTTOM SECTION */
+/* ===================== */
+
+.store-bottom {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* background: red; */
+}

@@ -1,0 +1,47 @@
+/* TopBar */
+.topbar {
+
+    width: 100%;
+
+    height: 7.5vh;
+
+    display: grid;
+
+    grid-template-columns: 20vw 1fr 20vw;
+
+    background-color: #1a1a1a;
+
+}
+
+/* Paneles */
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+.topbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+.topbar-center {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 1vw;
+
+    height: 100%;
+
+}

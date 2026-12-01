@@ -1,0 +1,205 @@
+html, body, #root {
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+}
+
+.dashboard-queuePanel{
+
+    position: relative;
+
+    width: 100vw;
+
+    height: calc(100vh - 7.5vh);
+
+    background: hsl(0, 0%, 30%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.inQueue-text_A {
+
+    position: relative;
+
+    width: 30vw;
+    height: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 2vw;
+    font-weight: 700;
+
+    color: white;
+    /* background: red; */
+}
+
+.inQueue-text_B {
+
+    position: relative;
+
+    width: 20vw;
+    height: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 700;
+
+    color: white;
+    /* background: red; */
+}
+
+.inQueue-image{
+
+    position: relative;
+
+    width: 20vw;
+    height: 20vw;
+
+    top: 2.5%;
+
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    background: hsl(0, 0%, 20%);
+}
+
+
+.inQueue-timeContainer {
+
+    position: relative;
+
+    width: 20vw;
+    height: 20vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* background: red; */
+
+}
+
+.inQueue-time {
+
+    position: relative;
+
+    width: 15vw;
+    height: 10vh;
+
+    margin-top: 5%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 4vw;
+    font-weight: 700;
+
+    color: white;
+
+    /* background: red; */
+
+}
+
+.inQueue-timeText_A {
+
+    position: relative;
+
+    width: 15vw;
+    height: 5vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 600;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 700;
+
+    color: white;
+
+    /* background: blue; */
+    
+}
+
+
+.inQueue-rol{
+
+    position: relative;
+
+    width: 20vw;
+    height: 6vh;
+
+    margin-top: 2.5%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 700;
+
+    /* background: red; */
+}
+
+.inQueue-roleCard {
+
+    position: relative;
+
+    width: 3vw;
+    height: 6vh;
+
+    border-radius: 0.5vw;
+
+    background: hsl(0, 0%, 15%);
+
+    border: 0.15vw solid hsl(0, 0%, 30%);
+
+    margin: 0 0.5vw;
+
+    transition:
+        background 0.2s ease,
+        border 0.2s ease,
+        transform 0.2s ease;
+
+    transform-origin: center center;
+}
+
+.selectedRole {
+
+    border: 0.2vw solid white;
+
+    background: hsl(0, 0%, 25%);
+
+    transform: scale(1.05);
+
+    z-index: 5;
+}

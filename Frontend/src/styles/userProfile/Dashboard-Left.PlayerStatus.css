@@ -1,0 +1,158 @@
+/* ========================================
+   PLAYER STATUS PANEL
+   ======================================== */
+.playerStatusPanel {
+    width: 25vw;
+    height: 10vh;
+
+    margin-top: 2.5%;
+
+    border-radius: 0.75vw;
+
+    display: grid;
+    grid-template-columns: 2fr 4fr 3fr;
+
+    place-items: center;
+
+    background: hsl(0, 0%, 12%);
+}
+
+.playerStatusPanel > .left {
+    width: 62.5%;
+    aspect-ratio: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: hsl(0, 0%, 20%);
+}
+
+.playerStatusPanel > .center {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    /*background: green;*/
+}
+
+.playerStatusPanel > .right {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1vw;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+   /* background: yellow;*/
+}
+
+/* ========================================
+   PLAYER PICTURE CONTAINER
+   ======================================== */
+.playerStatusPanelPicture {
+
+    width: 3.5vw;
+    height: 7vh;
+
+    margin-left: 1vw;
+
+    background: hsl(0, 0%, 20%);
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   PLAYER PICTURE
+   ======================================== */
+.playerStatusPanelPicture-image {
+
+    width: 70%;
+    height: 70%;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* ========================================
+   PLAYER ACTIVITY TITLE
+   ======================================== */
+.playerStatusPanel > .center .playerActivity-Text_A {
+    
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25vw;
+    font-weight: 700;
+}
+
+/* ========================================
+   PLAYER ACTIVITY SUBTITLE
+   ======================================== */
+.playerStatusPanel > .center .playerActivity-Text_B {
+
+    align-items: start;
+
+    font-family: Arial, sans-serif;
+    font-size: 1vw;
+    font-weight: 700;
+}
+
+/* ========================================
+   PLAYER ACTIVITY BUTTON
+   ======================================== */
+ .playerStatusPanel > .right> .playerActivitybuttom {
+    width: 8vw;
+    height: 2vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    border-radius: 0.25vw;
+
+    background: hsl(0, 0%, 20%);
+}
+
+/* ========================================
+   BUTTON HOVER
+   ======================================== */
+.playerActivitybuttom:hover {
+    background: hsl(0, 0%, 28%);
+    transform: scale(1.03);
+}
+
+/* ========================================
+   BUTTON ACTIVE
+   ======================================== */
+.playerActivitybuttom:active {
+
+    transform: translateY(-0.25vw);
+}
+
+/* ========================================
+   BUTTON TEXT
+   ======================================== */
+.playerActivityPanel-Text {
+
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 0.75vw;
+    font-weight: 500;
+}
+
