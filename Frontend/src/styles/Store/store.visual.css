@@ -1,0 +1,195 @@
+.dashboard-store {
+    background:
+        radial-gradient(ellipse at 16% 12%, rgba(126, 81, 194, 0.16), transparent 34%),
+        radial-gradient(ellipse at 84% 88%, rgba(57, 132, 163, 0.1), transparent 36%),
+        linear-gradient(145deg, #20202b, #171a23 62%, #1b1c25);
+}
+
+.store-left-slide {
+    border: 1px solid rgba(190, 163, 255, 0.2);
+    background: linear-gradient(145deg, rgba(30, 29, 42, 0.96), rgba(18, 20, 29, 0.98));
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.store-left-img {
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.26));
+}
+
+.store-left-info {
+    border: 1px solid rgba(194, 167, 255, 0.18);
+    background: linear-gradient(115deg, rgba(15, 14, 24, 0.82), rgba(21, 20, 32, 0.68));
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.store-left-info-title {
+    color: #f5f0ff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.store-left-info-text {
+    color: rgba(242, 239, 250, 0.86);
+}
+
+.store-left-dots .dot {
+    border: 1px solid rgba(226, 215, 255, 0.3);
+    background: rgba(207, 197, 230, 0.35);
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.store-left-dots .dot.active {
+    border-color: rgba(222, 207, 255, 0.8);
+    background: linear-gradient(135deg, #bf9aff, #7ddbe9);
+    box-shadow: 0 0 14px rgba(162, 122, 240, 0.46);
+}
+
+.store-slide-btn-left,
+.store-slide-btn-right {
+    border: 1px solid rgba(228, 216, 255, 0.16);
+    background: rgba(12, 13, 22, 0.68);
+    backdrop-filter: blur(8px);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.store-slide-btn-left:hover,
+.store-slide-btn-right:hover {
+    border-color: rgba(193, 161, 255, 0.6);
+    background: rgba(105, 75, 164, 0.72);
+}
+
+.store-right-A {
+    gap: clamp(10px, 1vw, 18px);
+}
+
+.store-box {
+    border: 1px solid rgba(202, 182, 239, 0.13);
+    background: linear-gradient(145deg, #22212d, #191b25);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.store-box:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: rgba(186, 151, 255, 0.52);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26), 0 0 22px rgba(127, 88, 190, 0.12);
+}
+
+.store-rigth-card-container {
+    filter: drop-shadow(0 8px 13px rgba(0, 0, 0, 0.22));
+}
+
+.store-rigth-card-img {
+    transition: transform 260ms ease, filter 260ms ease;
+}
+
+.store-box:hover .store-rigth-card-img {
+    transform: scale(1.04);
+    filter: brightness(1.08) saturate(1.05);
+}
+
+.store-box-title {
+    color: #fbf8ff;
+    font-size: clamp(17px, 1.35vw, 25px);
+    text-shadow: 0 2px 9px rgba(0, 0, 0, 0.54);
+}
+
+.store-box-price {
+    border: 1px solid rgba(209, 189, 255, 0.13);
+    background: rgba(20, 18, 30, 0.72);
+    color: #e9ddff;
+    font-size: clamp(12px, 0.95vw, 16px);
+}
+
+.store-card {
+    border: 1px solid rgba(205, 187, 238, 0.14);
+    background: linear-gradient(145deg, #24222f, #161821);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.store-card:hover {
+    transform: translateY(-3px) scale(1.035);
+    border-color: rgba(186, 151, 255, 0.55);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3), 0 0 22px rgba(131, 88, 199, 0.14);
+}
+
+.store-card-text-wrapper {
+    border: 1px solid rgba(223, 207, 255, 0.12);
+    background: linear-gradient(180deg, rgba(17, 16, 27, 0.84), rgba(12, 13, 20, 0.92));
+    backdrop-filter: blur(8px);
+}
+
+.store-card-text-name {
+    width: 90%;
+    height: auto;
+    margin-top: 0;
+    font-size: clamp(12px, 0.82vw, 16px);
+    line-height: 1.15;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.store-card-text-cost {
+    width: 90%;
+    height: auto;
+    font-size: clamp(11px, 0.7vw, 14px);
+    color: #e0d3f9;
+    line-height: 1.2;
+}
+
+.dashboard-store .carousel-btn {
+    border: 1px solid rgba(224, 211, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(15, 15, 24, 0.76);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dashboard-store .carousel-btn:hover {
+    border-color: rgba(190, 159, 255, 0.62);
+    background: rgba(91, 65, 143, 0.78);
+    box-shadow: 0 10px 24px rgba(90, 58, 144, 0.2);
+}
+
+.dashboard-store button:focus-visible {
+    outline: 2px solid #c6a9ff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .store-left-dots .dot,
+    .store-slide-btn-left,
+    .store-slide-btn-right,
+    .store-box,
+    .store-rigth-card-img,
+    .store-card,
+    .dashboard-store .carousel-btn {
+        transition: none;
+    }
+}
+/* Reserva margen vertical dentro del viewport para que el hover no se corte */
+.store-carousel-container {
+    box-sizing: border-box;
+    padding: 14px 0;
+}
+
+.store-carousel {
+    box-sizing: content-box;
+    padding: 16px 4px;
+}
+/* Disuelve los extremos de las cartas dentro del viewport, sin superponer franjas */
+.store-carousel {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 clamp(42px, 5vw, 84px),
+        #000 calc(100% - clamp(42px, 5vw, 84px)),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 clamp(42px, 5vw, 84px),
+        #000 calc(100% - clamp(42px, 5vw, 84px)),
+        transparent 100%
+    );
+}

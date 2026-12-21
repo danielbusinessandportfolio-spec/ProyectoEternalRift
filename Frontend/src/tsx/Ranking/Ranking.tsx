@@ -57,8 +57,9 @@ const ranking = await Promise.all(
 );
 
                 setPlayers(ranking);
-            } catch (err: any) {
-                setError(err.message || "Error desconocido");
+            } catch (err: unknown) {
+                const message = err instanceof Error ? err.message : "";
+                setError(message === "Failed to fetch" ? "No se pudo conectar al ranking." : message || "No se pudo cargar el ranking.");
             } finally {
                 setLoading(false);
             }

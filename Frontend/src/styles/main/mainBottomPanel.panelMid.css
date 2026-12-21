@@ -347,3 +347,21 @@
     box-sizing: border-box;
     padding-top: 4px;
 }
+
+/* Desvanece los extremos del carrusel de Tienda destacada hacia el panel */
+.dashboard-bottom-panel .panel-mid .mid-carousel-viewport {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 clamp(42px, 5vw, 84px),
+        #000 calc(100% - clamp(42px, 5vw, 84px)),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 clamp(42px, 5vw, 84px),
+        #000 calc(100% - clamp(42px, 5vw, 84px)),
+        transparent 100%
+    );
+}

@@ -94,15 +94,8 @@ function ensureLoadingOverlay(): HTMLElement {
     overlay.setAttribute("aria-live", "polite");
     overlay.innerHTML = `
         <div class="loading-panel">
-            <div class="rift-mark" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none">
-                    <path d="M24 5.5 28.2 18l12.3 6-12.3 5.8L24 42.5l-4.2-12.7L7.5 24l12.3-6L24 5.5Z" stroke="#c3b2ff" stroke-width="1.35" />
-                    <path d="m24 14 2.6 7.4L34 24l-7.4 2.6L24 34l-2.6-7.4L14 24l7.4-2.6L24 14Z" fill="#8edce9" fill-opacity=".82" />
-                    <circle cx="24" cy="24" r="20.5" stroke="#a88dff" stroke-opacity=".35" />
-                </svg>
-            </div>
-            <h1 class="loading-title">Eternal Rift</h1>
-<div class="loading-progress">
+        <h1 class="loading-title">Eternal Rift</h1>
+            <div class="loading-progress">
                 <div class="loading-track" aria-hidden="true"><div class="loading-bar"></div></div>
                 <div class="loading-meta"><span id="loading-percent">0%</span></div>
             </div>
@@ -110,6 +103,16 @@ function ensureLoadingOverlay(): HTMLElement {
 
     document.body.appendChild(overlay);
     return overlay;
+}
+
+function isImageReady(url: string): boolean {
+    const image = new Image();
+    image.src = url;
+    return image.complete && image.naturalWidth > 0;
+}
+
+function isRouteContentReady(): boolean {
+    return !document.querySelector('#root [aria-busy="true"]');
 }
 
 export default function InitialImageLoader() {
@@ -128,18 +131,10 @@ export default function InitialImageLoader() {
         const bar = overlay.querySelector<HTMLElement>(".loading-bar");
         const percent = document.getElementById("loading-percent");
 
-        if (isRouteChange) {
-            overlay.style.display = "grid";
-            overlay.style.opacity = "0";
-            void overlay.offsetWidth;
-            overlay.style.opacity = "1";
-        }
-
         frame = window.requestAnimationFrame(() => {
             if (controller.signal.aborted) return;
 
             const route = pathname.toLowerCase().replace(/\/$/, "") || "/";
-
             const assets = route === "/" ? homeImages : route === "/login" ? loginImages : [];
             const urls = new Set(
                 assets.map(asset => new URL(`${import.meta.env.BASE_URL}${asset}`, window.location.href).href)
@@ -150,21 +145,50 @@ export default function InitialImageLoader() {
                 if (src) urls.add(src);
             });
 
-            let completed = 0;
+            const imageUrls = Array.from(urls);
+            const imageReadiness = imageUrls.map(isImageReady);
+            const readyImages = imageReadiness.filter(Boolean).length;
+            let contentReady = isRouteContentReady();
+            const taskCount = imageUrls.length + 1;
+            const readyTaskCount = readyImages + (contentReady ? 1 : 0);
+            const initialReadyPercent = readyTaskCount / taskCount * 100;
+
+            if (isRouteChange && initialReadyPercent >= 33) {
+                overlay.style.opacity = "0";
+                overlay.style.display = "none";
+                return;
+            }
+
+            if (isRouteChange) {
+                overlay.style.display = "grid";
+                overlay.style.opacity = "0";
+                void overlay.offsetWidth;
+                overlay.style.opacity = "1";
+            }
+
+            let completedImages = readyImages;
             const update = () => {
                 if (controller.signal.aborted) return;
-                const progress = Math.round(completed / Math.max(urls.size, 1) * 90);
+                const completedTasks = completedImages + (contentReady ? 1 : 0);
+                const progress = Math.round(completedTasks / taskCount * 90);
                 if (bar) bar.style.width = `${Math.min(progress, 90)}%`;
                 if (percent) percent.textContent = `${Math.min(progress, 90)}%`;
             };
 
             update();
-            const imageLoads = Array.from(urls, url => preloadImage(url, controller.signal).then(() => {
-                completed++;
-                update();
-            }));
+            const imageLoads = imageUrls
+                .filter((_, index) => !imageReadiness[index])
+                .map(url => preloadImage(url, controller.signal).then(() => {
+                    completedImages++;
+                    update();
+                }));
 
-            void Promise.all([Promise.all(imageLoads), waitForRouteContent(controller.signal)]).then(() => {
+            const contentLoad = waitForRouteContent(controller.signal).then(() => {
+                contentReady = true;
+                update();
+            });
+
+            void Promise.all([Promise.all(imageLoads), contentLoad]).then(() => {
                 if (controller.signal.aborted) return;
 
                 const minimumRemaining = isRouteChange

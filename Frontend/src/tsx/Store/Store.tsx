@@ -4,6 +4,7 @@ import "../../styles/Store/store.dashboard.css";
 import "../../styles/Store/store.top-Template.css";
 import "../../styles/Store/store.rigth.css";
 import "../../styles/Store/store.left.css";
+import "../../styles/Store/store.visual.css";
 
 import { useStoreData } from "./hooks/useStoreData";
 import { StoreCarousel } from "./components/StoreCarousel";
