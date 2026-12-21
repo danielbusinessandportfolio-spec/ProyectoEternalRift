@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
-const MIN_ROUTE_LOADING_MS = 360;
 const MAX_CONTENT_WAIT_MS = 12000;
 const FADE_OUT_MS = 200;
 
@@ -72,7 +71,6 @@ export default function InitialImageLoader() {
         hasLoadedInitialRoute.current = true;
 
         const controller = new AbortController();
-        const startedAt = performance.now();
         let frame = 0;
         let hideTimer = 0;
         const overlay = ensureLoadingOverlay();
@@ -97,15 +95,6 @@ export default function InitialImageLoader() {
             // whole route transition while a remote endpoint is responding.
             const contentReady = true;
             const taskCount = imageUrls.length + 1;
-            const readyTaskCount = readyImages + (contentReady ? 1 : 0);
-            const initialReadyPercent = readyTaskCount / taskCount * 100;
-
-            if (isRouteChange && initialReadyPercent >= 50) {
-                overlay.style.opacity = "0";
-                overlay.style.display = "none";
-                return;
-            }
-
             if (isRouteChange) {
                 overlay.style.display = "grid";
                 overlay.style.opacity = "0";
@@ -135,10 +124,6 @@ export default function InitialImageLoader() {
             void Promise.all([Promise.all(imageLoads), contentLoad]).then(() => {
                 if (controller.signal.aborted) return;
 
-                const minimumRemaining = isRouteChange
-                    ? Math.max(0, MIN_ROUTE_LOADING_MS - (performance.now() - startedAt))
-                    : 0;
-
                 hideTimer = window.setTimeout(() => {
                     if (controller.signal.aborted) return;
                     if (bar) bar.style.width = "100%";
@@ -147,7 +132,7 @@ export default function InitialImageLoader() {
                     hideTimer = window.setTimeout(() => {
                         if (!controller.signal.aborted) overlay.style.display = "none";
                     }, FADE_OUT_MS);
-                }, minimumRemaining);
+                }, 0);
             });
         });
 
