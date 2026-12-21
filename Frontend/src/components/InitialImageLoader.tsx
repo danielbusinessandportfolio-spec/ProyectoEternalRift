@@ -36,43 +36,6 @@ function preloadImage(url: string, signal: AbortSignal): Promise<void> {
     });
 }
 
-function waitForRouteContent(signal: AbortSignal): Promise<void> {
-    return new Promise(resolve => {
-        const root = document.getElementById("root");
-        if (!root || signal.aborted || !root.querySelector('[aria-busy="true"]')) {
-            resolve();
-            return;
-        }
-        const appRoot: HTMLElement = root;
-
-        let finished = false;
-        const observer = new MutationObserver(checkReady);
-        const timeout = window.setTimeout(finish, MAX_CONTENT_WAIT_MS);
-
-        function finish() {
-            if (finished) return;
-            finished = true;
-            observer.disconnect();
-            window.clearTimeout(timeout);
-            signal.removeEventListener("abort", finish);
-            resolve();
-        }
-
-        function checkReady() {
-            if (signal.aborted || !appRoot.querySelector('[aria-busy="true"]')) finish();
-        }
-
-        observer.observe(appRoot, {
-            attributes: true,
-            attributeFilter: ["aria-busy"],
-            childList: true,
-            subtree: true,
-        });
-        signal.addEventListener("abort", finish, { once: true });
-        checkReady();
-    });
-}
-
 function ensureLoadingOverlay(): HTMLElement {
     const existing = document.getElementById("initial-loading");
     if (existing) return existing;
@@ -98,10 +61,6 @@ function isImageReady(url: string): boolean {
     const image = new Image();
     image.src = url;
     return image.complete && image.naturalWidth > 0;
-}
-
-function isRouteContentReady(): boolean {
-    return !document.querySelector('#root [aria-busy="true"]');
 }
 
 export default function InitialImageLoader() {
@@ -134,7 +93,9 @@ export default function InitialImageLoader() {
             const imageUrls = Array.from(urls);
             const imageReadiness = imageUrls.map(isImageReady);
             const readyImages = imageReadiness.filter(Boolean).length;
-            let contentReady = isRouteContentReady();
+            // API-backed panels render their own loading state. Do not block the
+            // whole route transition while a remote endpoint is responding.
+            let contentReady = true;
             const taskCount = imageUrls.length + 1;
             const readyTaskCount = readyImages + (contentReady ? 1 : 0);
             const initialReadyPercent = readyTaskCount / taskCount * 100;
@@ -169,10 +130,7 @@ export default function InitialImageLoader() {
                     update();
                 }));
 
-            const contentLoad = waitForRouteContent(controller.signal).then(() => {
-                contentReady = true;
-                update();
-            });
+            const contentLoad = Promise.resolve();
 
             void Promise.all([Promise.all(imageLoads), contentLoad]).then(() => {
                 if (controller.signal.aborted) return;
