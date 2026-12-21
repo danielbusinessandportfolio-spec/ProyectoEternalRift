@@ -100,7 +100,7 @@ export default function InitialImageLoader() {
             const readyTaskCount = readyImages + (contentReady ? 1 : 0);
             const initialReadyPercent = readyTaskCount / taskCount * 100;
 
-            if (isRouteChange && initialReadyPercent >= 33) {
+            if (isRouteChange && initialReadyPercent >= 50) {
                 overlay.style.opacity = "0";
                 overlay.style.display = "none";
                 return;
