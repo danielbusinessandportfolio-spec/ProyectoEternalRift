@@ -72,6 +72,7 @@ export default function Carousel({
                     src={currentScene.image}
                     alt={currentScene.name}
                     loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                 />
 

@@ -27,7 +27,7 @@ export default function CarouselDots({
                                 aria-current={isActive ? "step" : undefined}
                             >
                                 <img
-                                    src={scene.image}
+                                    src={scene.thumbnail}
                                     alt=""
                                     loading="lazy"
                                     decoding="async"
