@@ -1,7 +1,7 @@
-import lootBoxImage_1 from "/History/slide-1.png";
-import lootBoxImage_2 from "/History/slide-2.png";
-import lootBoxImage_3 from "/History/slide-3.png";
-import lootBoxImage_4 from "/History/slide-4.png";
+import lootBoxImage_1 from "/History/slide-1.jpg";
+import lootBoxImage_2 from "/History/slide-2.jpg";
+import lootBoxImage_3 from "/History/slide-3.jpg";
+import lootBoxImage_4 from "/History/slide-4.jpg";
 
 export const SCENE_CONFIG = {
   Scene_01: {

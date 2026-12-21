@@ -1,17 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
-const homeImages = [
-    ...[1, 2, 3, 4].map(n => `History/slide-${n}.png`),
-    ...[1, 2, 3, 4, 5, 6].map(n => `Store/Store_Sale/Store_Sale_0${n}.png`),
-    ...["Doble_Experiencia", "Evento_Legendario", "Jefes_Mundiales", "Torneo_PvP"]
-        .map(name => `Main/event_images/${name}.png`),
-    "History/Mini-Panel/Mini-Panel_01.png",
-];
-
-const loginImages = ["faction_custodios", "faction_vacio", "faction_zenith"]
-    .map(name => `Login/${name}.png`);
-
 const MIN_ROUTE_LOADING_MS = 360;
 const MAX_CONTENT_WAIT_MS = 12000;
 const FADE_OUT_MS = 200;
@@ -134,13 +123,10 @@ export default function InitialImageLoader() {
         frame = window.requestAnimationFrame(() => {
             if (controller.signal.aborted) return;
 
-            const route = pathname.toLowerCase().replace(/\/$/, "") || "/";
-            const assets = route === "/" ? homeImages : route === "/login" ? loginImages : [];
-            const urls = new Set(
-                assets.map(asset => new URL(`${import.meta.env.BASE_URL}${asset}`, window.location.href).href)
-            );
+            const urls = new Set<string>();
 
             document.querySelectorAll<HTMLImageElement>("#root img").forEach(image => {
+                if (image.loading === "lazy" && !image.complete) return;
                 const src = image.currentSrc || image.src;
                 if (src) urls.add(src);
             });

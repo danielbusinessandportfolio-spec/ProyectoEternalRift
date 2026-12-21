@@ -17,6 +17,8 @@ export function StoreRight({ lootBoxes }: Props) {
                                 src={box.image}
                                 alt={box.name}
                                 className="store-rigth-card-img"
+                                loading="eager"
+                                decoding="async"
                             />
                         </div>
 

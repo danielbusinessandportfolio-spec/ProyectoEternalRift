@@ -1,4 +1,4 @@
-import MiniPanel from "/History/Mini-Panel/Mini-Panel_01.png";
+import MiniPanel from "/History/Mini-Panel/Mini-Panel_01.jpg";
 
 export default function RightPanel() {
     return (

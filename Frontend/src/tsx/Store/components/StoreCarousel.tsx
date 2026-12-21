@@ -28,13 +28,15 @@ export function StoreCarousel({ lootBoxes }: Props) {
                 </button>
 
                 <div className="store-carousel" ref={carouselRef}>
-                    {lootBoxes.map((box) => (
+                    {lootBoxes.map((box, index) => (
                         <div key={box.id} className="store-card">
 
                             <img
                                 src={box.image}
                                 alt={box.name}
                                 className="store-card-img"
+                            loading={index < 4 ? "eager" : "lazy"}
+                                decoding="async"
                             />
 
                             <div className="store-card-text-wrapper">

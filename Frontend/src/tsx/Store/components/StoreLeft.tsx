@@ -40,6 +40,8 @@ export function StoreLeft({ lootBoxes }: Props) {
                     src={currentBox.image}
                     alt={currentBox.name}
                     className="store-left-img"
+                    fetchPriority="high"
+                    decoding="async"
                 />
 
                 <button className="store-slide-btn-right" onClick={handleNext}>

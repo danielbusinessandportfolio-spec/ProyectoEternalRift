@@ -91,6 +91,8 @@ export default function MidPanel() {
                                     src={item.image}
                                     alt={item.title}
                                     className="mid-bottom-image"
+                                loading={index < 3 ? "eager" : "lazy"}
+                                    decoding="async"
                                 />
 
                                 <div className="mid-bottom-text">
