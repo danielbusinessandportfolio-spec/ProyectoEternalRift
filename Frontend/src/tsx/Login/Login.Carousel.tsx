@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 interface Props {
     banners: string[];
     currentBanner: number;
@@ -9,10 +11,20 @@ export default function LoginCarousel({
     currentBanner,
     setCurrentBanner,
 }: Props) {
+    useEffect(() => {
+        if (banners.length < 2) return;
+
+        const nextBanner = banners[(currentBanner + 1) % banners.length];
+        const image = new Image();
+        image.decoding = "async";
+        image.src = nextBanner;
+    }, [banners, currentBanner]);
+
     return (
         <div className="dashboard-left">
             <div className="dashboard-left-image">
                 <img
+                    key={banners[currentBanner]}
                     src={banners[currentBanner]}
                     alt="Faction"
                     className="dashboard-left-image__img"

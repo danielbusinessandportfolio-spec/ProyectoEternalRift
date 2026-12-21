@@ -95,7 +95,7 @@ export default function InitialImageLoader() {
             const readyImages = imageReadiness.filter(Boolean).length;
             // API-backed panels render their own loading state. Do not block the
             // whole route transition while a remote endpoint is responding.
-            let contentReady = true;
+            const contentReady = true;
             const taskCount = imageUrls.length + 1;
             const readyTaskCount = readyImages + (contentReady ? 1 : 0);
             const initialReadyPercent = readyTaskCount / taskCount * 100;

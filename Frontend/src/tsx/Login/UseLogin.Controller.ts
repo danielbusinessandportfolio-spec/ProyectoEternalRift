@@ -5,6 +5,8 @@ import banner1 from "#/Login/faction_custodios.png";
 import banner2 from "#/Login/faction_vacio.png";
 import banner3 from "#/Login/faction_zenith.png";
 
+const LOGIN_BANNERS = [banner1, banner2, banner3];
+
 // =====================================================
 // TYPES
 // =====================================================
@@ -39,7 +41,7 @@ export function useLoginController() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const banners = [banner1, banner2, banner3];
+    const banners = LOGIN_BANNERS;
     const [currentBanner, setCurrentBanner] = useState(0);
 
     // =====================================================
@@ -52,7 +54,7 @@ export function useLoginController() {
         }, 5000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [banners.length]);
 
     // =====================================================
     // LOGIN / REGISTER
