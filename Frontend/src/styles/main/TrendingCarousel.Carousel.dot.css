@@ -144,3 +144,152 @@
 .carousel-arrow:active {
     transform: translateY(-50%) scale(1.1);
 }
+/* Miniaturas con un poco más de claridad */
+.dot-image img {
+    filter: blur(0) brightness(0.88) saturate(0.92);
+    transition: filter 180ms ease;
+}
+
+.dot-image.active img,
+.dot-image:hover img {
+    filter: blur(0) brightness(1.06) saturate(1.04);
+}
+
+/* Flechas laterales del carrusel */
+.carousel-arrow {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 3.2vw, 58px);
+    height: clamp(58px, 5.4vw, 72px);
+    border: 1px solid rgba(241, 235, 255, 0.34);
+    border-radius: 12px;
+    background: rgba(12, 13, 22, 0.48);
+    color: #f8f5ff;
+    font-size: clamp(22px, 1.8vw, 30px);
+    line-height: 1;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.04);
+    border-color: rgba(198, 175, 255, 0.82);
+    background: rgba(114, 80, 190, 0.62);
+    color: #fff;
+}
+
+.carousel-arrow:focus-visible {
+    outline: 2px solid #c6a9ff;
+    outline-offset: 3px;
+    box-shadow: 0 0 16px rgba(159, 115, 238, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-arrow {
+        transition: none;
+    }
+}
+
+/* Contador y realce de la escena seleccionada */
+.main-dot-template {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.carousel-dots-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dot-container {
+    position: static;
+    display: flex;
+    width: auto;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot-image {
+    flex: 0 0 auto;
+    border: 2px solid rgba(220, 212, 244, 0.38);
+    background: rgba(10, 12, 21, 0.4);
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.dot-image.active {
+    border-color: #c6a9ff;
+    box-shadow: 0 0 14px rgba(159, 115, 238, 0.52);
+}
+
+.dot-image:hover {
+    border-color: rgba(209, 188, 255, 0.88);
+}
+
+
+@keyframes carousel-scene-reveal {
+    from {
+        opacity: 0.5;
+        filter: brightness(0.82);
+        transform: scale(1.015);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+        transform: scale(1);
+    }
+}
+
+.carousel-image {
+    animation: carousel-scene-reveal 420ms ease-out both;
+}
+
+@media (max-width: 700px) {
+    .main-dot-template {
+        bottom: 14px;
+    }
+
+    .carousel-dots-row {
+        gap: 9px;
+    }
+
+    .dot-container {
+        gap: 5px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dot-image {
+        transition: none;
+    }
+
+    .carousel-image {
+        animation: none;
+    }
+}
+
+.dot-image {
+    padding: 0;
+    appearance: none;
+    cursor: pointer;
+}
+
+.dot-image:focus {
+    outline: none;
+}
+
+.dot-image:focus-visible {
+    outline: 2px solid #d4c2ff;
+    outline-offset: 3px;
+}

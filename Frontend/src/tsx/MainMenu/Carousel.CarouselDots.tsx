@@ -11,27 +11,31 @@ export default function CarouselDots({
 }: CarouselDotsProps) {
     return (
         <div className="main-dot-template">
-            <div className="dot-container">
-                {SCENE_SEQUENCE.map((sceneKey, index) => {
-                    const scene = SCENE_CONFIG[sceneKey];
+            <div className="carousel-dots-row">
+                <div className="dot-container">
+                    {SCENE_SEQUENCE.map((sceneKey, index) => {
+                        const scene = SCENE_CONFIG[sceneKey];
+                        const isActive = index === currentIndex;
 
-                    return (
-                        <div
-                            key={sceneKey}
-                            className={`dot-image ${
-                                index === currentIndex ? "active" : ""
-                            }`}
-                            onClick={() => onDotClick(index)}
-                        >
-                            <img
-                                src={scene.image}
-                                alt={scene.name}
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                    );
-                })}
+                        return (
+                            <button
+                                key={sceneKey}
+                                type="button"
+                                className={"dot-image" + (isActive ? " active" : "")}
+                                onClick={() => onDotClick(index)}
+                                aria-label={"Mostrar escena " + (index + 1) + ": " + scene.name}
+                                aria-current={isActive ? "step" : undefined}
+                            >
+                                <img
+                                    src={scene.image}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );

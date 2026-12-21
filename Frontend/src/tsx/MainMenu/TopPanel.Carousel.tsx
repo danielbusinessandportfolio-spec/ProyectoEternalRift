@@ -67,6 +67,7 @@ export default function Carousel({
         >
             <div className="carousel-container">
                 <img
+                    key={currentScene.name}
                     className="carousel-image"
                     src={currentScene.image}
                     alt={currentScene.name}

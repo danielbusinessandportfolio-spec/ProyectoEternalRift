@@ -118,3 +118,30 @@ html, body, #root {
 .carousel-char-active {
     color: hsl(280, 100%, 75%);
 }
+/* Contraste suave para mantener legible el texto sobre cada escena */
+.carousel-container {
+    position: relative;
+}
+
+.carousel-container::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(7, 9, 16, 0.66) 0%, rgba(7, 9, 16, 0.34) 38%, transparent 74%),
+        linear-gradient(0deg, rgba(7, 9, 16, 0.5) 0%, transparent 38%);
+    content: "";
+    pointer-events: none;
+}
+
+.carousel-container-info,
+.carousel-arrow {
+    z-index: 2;
+}
+
+
+/* Refuerza la lectura del título y la descripción sobre cada escena */
+.carousel-container-info-title,
+.carousel-container-info-text {
+    text-shadow: 0 2px 12px rgba(5, 4, 15, 0.82);
+}

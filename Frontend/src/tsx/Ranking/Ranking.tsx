@@ -68,7 +68,7 @@ const ranking = await Promise.all(
     }, []);
 
     return (
-        <main className="dashboard-ranking">
+        <main className="dashboard-ranking" aria-busy={loading}>
             <div className="ranking-grid">
                 <section className="ranking-grid_column-a">
                     <div className="ranking-title">

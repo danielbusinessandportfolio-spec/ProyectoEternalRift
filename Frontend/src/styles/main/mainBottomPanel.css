@@ -13,3 +13,19 @@
     
     /* background: red; */
 }
+/* Delimitación sutil para los paneles inferiores */
+.dashboard-bottom-panel .panel-left,
+.dashboard-bottom-panel .panel-mid,
+.dashboard-bottom-panel .panel-right {
+    box-sizing: border-box;
+    border: 1px solid rgba(178, 181, 194, 0.38);
+}
+
+
+/* Mantiene la misma altura de línea en los títulos de los paneles */
+.dashboard-bottom-panel .panel-left > .left-top,
+.dashboard-bottom-panel .panel-mid .mid-top,
+.dashboard-bottom-panel .panel-right .right-top {
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}

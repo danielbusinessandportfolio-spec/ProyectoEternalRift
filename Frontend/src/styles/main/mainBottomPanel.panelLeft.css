@@ -8,6 +8,7 @@
 
     display: grid;
     grid-template-rows: minmax(0, 2fr) minmax(0, 10fr);
+    row-gap: clamp(8px, 0.7vw, 12px);
 
     padding: 1vw;
     box-sizing: border-box;
@@ -53,7 +54,7 @@
     justify-items: stretch;
     align-items: stretch;
 
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* ========================================
@@ -114,7 +115,7 @@
 
     font-family: Arial, sans-serif;
     font-size: 0.75vw;
-    font-weight: 550;
+    font-weight: 400;
 
     /* background: green; */
 }
@@ -133,7 +134,7 @@
 
     font-family: Arial, Helvetica, sans-serif;
     font-size: 0.75vw;
-    font-weight: 550;
+    font-weight: 400;
     color: white;
 
     /* background: blue; */
@@ -153,8 +154,61 @@
 
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1.5vw;
-    font-weight: 550;
+    font-weight: 400;
     color: white;
 
     /* background: yellow; */
+}
+.dashboard-bottom-panel .panel-left .left-bottom > .left-bottom-box {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.dashboard-bottom-panel .panel-left .left-bottom > .left-bottom-box:hover {
+    z-index: 1;
+    transform: translateY(-2px);
+    border-color: rgba(178, 143, 255, 0.5);
+    background-color: rgba(151, 119, 225, 0.08);
+    box-shadow: 0 6px 18px rgba(116, 82, 194, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-bottom-panel .panel-left .left-bottom > .left-bottom-box {
+        transition: none;
+    }
+}
+
+/* Offline state stays visible while local event artwork remains available */
+.dashboard-bottom-panel .panel-left > .left-top {
+    position: relative;
+}
+
+.dashboard-bottom-panel .panel-left .events-error {
+    position: absolute;
+    right: 0;
+    padding: 4px 8px;
+    border: 1px solid rgba(240, 136, 136, 0.28);
+    border-radius: 999px;
+    background: rgba(111, 43, 54, 0.2);
+    color: #e6a5a5;
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.dashboard-bottom-panel .panel-left .left-bottom-box.is-offline .left-bottom-box-number {
+    color: #c39a9a;
+    font-size: 10px;
+}
+
+
+.dashboard-bottom-panel .panel-left .left-bottom-box {
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.dashboard-bottom-panel .panel-left .left-bottom-box-text,
+.dashboard-bottom-panel .panel-left .left-bottom-box-number {
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
 }

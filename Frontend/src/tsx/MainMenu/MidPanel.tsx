@@ -68,7 +68,7 @@ export default function MidPanel() {
             <div className="mid-bottom">
 
                 <button
-                    className="mid-arrow left"
+                    className="mid-arrow left" aria-label="Productos anteriores"
                     onClick={previousItem}
                 >
                     ‹
@@ -105,7 +105,7 @@ export default function MidPanel() {
                 </div>
 
                 <button
-                    className="mid-arrow right"
+                    className="mid-arrow right" aria-label="Productos siguientes"
                     onClick={nextItem}
                 >
                     ›

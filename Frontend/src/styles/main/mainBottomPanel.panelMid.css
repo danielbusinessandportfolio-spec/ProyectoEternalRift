@@ -188,3 +188,162 @@
 .mid-arrow:hover {
     background: rgba(0, 0, 0, 0.8);
 }
+.dashboard-bottom-panel .panel-mid .mid-bottom-box {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover {
+    z-index: 2;
+    transform: translateY(-2px);
+    border-color: rgba(178, 143, 255, 0.55);
+    box-shadow: 0 8px 20px rgba(116, 82, 194, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-bottom-panel .panel-mid .mid-bottom-box {
+        transition: none;
+    }
+}
+
+/* Tratamiento visual de las tarjetas de Tienda destacada */
+.dashboard-bottom-panel .panel-mid .mid-bottom {
+    padding: 0;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-carousel-viewport {
+    width: calc(100% - 88px);
+    height: 100%;
+    border-radius: 10px;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box {
+    background: #171323;
+    border: 1px solid rgba(222, 207, 255, 0.18);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box::after {
+    background: linear-gradient(
+        0deg,
+        rgba(8, 8, 15, 0.96) 0%,
+        rgba(8, 8, 15, 0.78) 35%,
+        rgba(8, 8, 15, 0.08) 78%
+    );
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-image {
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(1.08) saturate(1.06);
+    transition: transform 320ms ease, filter 320ms ease;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover {
+    border-color: rgba(190, 159, 255, 0.72);
+    box-shadow: 0 10px 26px rgba(113, 74, 185, 0.27);
+    transform: translateY(-3px);
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover .mid-bottom-image {
+    filter: brightness(1.16) saturate(1.1);
+    transform: translateY(-3px);
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-text {
+    z-index: 2;
+    height: auto;
+    min-height: 42%;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    padding: clamp(8px, 0.7vw, 12px);
+    text-align: center;
+    font-weight: 400;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-item-title {
+    color: #fff;
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-bottom-panel .panel-mid .mid-item-subtitle {
+    color: rgba(225, 215, 246, 0.78);
+    font-size: clamp(10px, 0.72vw, 12px);
+    font-weight: 400;
+    line-height: 1.25;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-bottom-panel .panel-mid .mid-arrow {
+    z-index: 4;
+    width: 34px;
+    height: min(70%, 64px);
+    border: 1px solid rgba(224, 211, 255, 0.2);
+    border-radius: 9px;
+    background: rgba(15, 13, 24, 0.72);
+    color: #f3edff;
+    font-size: 24px;
+    backdrop-filter: blur(8px);
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-arrow:hover {
+    border-color: rgba(190, 159, 255, 0.72);
+    background: rgba(91, 65, 143, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-bottom-panel .panel-mid .mid-bottom-box,
+    .dashboard-bottom-panel .panel-mid .mid-bottom-image,
+    .dashboard-bottom-panel .panel-mid .mid-arrow {
+        transition: none;
+    }
+}
+
+/* Conserva el zoom de producto y fija el borde superior durante el hover */
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover .mid-bottom-image {
+    transform: scale(1.045);
+    transform-origin: center top;
+}
+
+/* Escala la tarjeta dentro del espacio libre del viewport, sin cortar el arte */
+.dashboard-bottom-panel .panel-mid .mid-bottom-box {
+    overflow: hidden;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box::after,
+.dashboard-bottom-panel .panel-mid .mid-bottom-image {
+    border-radius: inherit;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover {
+    transform: translateY(-3px);
+    transform-origin: center top;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-bottom-box:hover .mid-bottom-image {
+    transform: none;
+}
+
+.dashboard-bottom-panel .panel-mid .mid-item-title,
+.dashboard-bottom-panel .panel-mid .mid-item-subtitle {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+
+/* Da espacio vertical al hover del carrusel sin perder el recorte lateral */
+.dashboard-bottom-panel .panel-mid {
+    row-gap: clamp(4px, calc(0.7vw - 4px), 8px);
+}
+
+.dashboard-bottom-panel .panel-mid .mid-carousel-viewport {
+    box-sizing: border-box;
+    padding-top: 4px;
+}

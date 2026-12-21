@@ -316,3 +316,85 @@ body,
 
 }
 
+
+
+/* Acabado violeta y estados de foco para Login */
+.login-form {
+    border: 1px solid rgba(192, 163, 255, 0.18);
+    background: linear-gradient(155deg, #191722 0%, #111116 72%);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42), 0 0 28px rgba(122, 81, 183, 0.1);
+}
+
+.login-field {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #e5dcf5;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.login-form .login-field input {
+    margin-top: 0;
+    border: 1px solid rgba(223, 214, 243, 0.16);
+    background: #22212a;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.login-form .login-field input:focus-visible {
+    outline: none;
+    border-color: #b993ff;
+    background: #272332;
+    box-shadow: 0 0 0 3px rgba(168, 125, 243, 0.2);
+}
+
+.login-buttons button:first-child {
+    border: 1px solid rgba(210, 184, 255, 0.56);
+    background: linear-gradient(135deg, #7044a6, #4c2c76);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(106, 67, 164, 0.24);
+}
+
+.login-buttons button:last-child {
+    border: 1px solid rgba(216, 204, 240, 0.25);
+    background: rgba(255, 255, 255, 0.035);
+    color: #e7e0f2;
+}
+
+.login-buttons button:first-child:hover:not(:disabled) {
+    background: linear-gradient(135deg, #8154b9, #5b3688);
+    box-shadow: 0 10px 26px rgba(130, 83, 196, 0.32);
+    opacity: 1;
+}
+
+.login-buttons button:last-child:hover:not(:disabled) {
+    border-color: rgba(194, 160, 255, 0.58);
+    background: rgba(139, 96, 199, 0.12);
+    opacity: 1;
+}
+
+.login-buttons button:focus-visible,
+.login-carousel-arrow:focus-visible,
+.carousel-dot:focus-visible {
+    outline: 2px solid #c6a9ff;
+    outline-offset: 3px;
+    box-shadow: 0 0 14px rgba(159, 115, 238, 0.38);
+}
+
+.carousel-dot--active {
+    background: #c6a9ff;
+    box-shadow: 0 0 12px rgba(159, 115, 238, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-form .login-field input,
+    .login-buttons button,
+    .login-carousel-arrow,
+    .carousel-dot {
+        transition: none;
+    }
+}

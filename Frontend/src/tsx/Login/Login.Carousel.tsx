@@ -11,9 +11,7 @@ export default function LoginCarousel({
 }: Props) {
     return (
         <div className="dashboard-left">
-
             <div className="dashboard-left-image">
-
                 <img
                     src={banners[currentBanner]}
                     alt="Faction"
@@ -23,6 +21,7 @@ export default function LoginCarousel({
                 <button
                     type="button"
                     className="login-carousel-arrow login-carousel-arrow-left"
+                    aria-label="Banner anterior"
                     onClick={() =>
                         setCurrentBanner(
                             (prev) => (prev - 1 + banners.length) % banners.length
@@ -35,6 +34,7 @@ export default function LoginCarousel({
                 <button
                     type="button"
                     className="login-carousel-arrow login-carousel-arrow-right"
+                    aria-label="Banner siguiente"
                     onClick={() =>
                         setCurrentBanner(
                             (prev) => (prev + 1) % banners.length
@@ -54,13 +54,13 @@ export default function LoginCarousel({
                                     ? "carousel-dot--active"
                                     : ""
                             }`}
+                            aria-label={`Mostrar banner ${index + 1}`}
+                            aria-current={index === currentBanner ? "true" : undefined}
                             onClick={() => setCurrentBanner(index)}
                         />
                     ))}
                 </div>
-
             </div>
-
         </div>
     );
 }

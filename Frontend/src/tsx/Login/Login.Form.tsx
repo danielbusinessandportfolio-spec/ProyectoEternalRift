@@ -38,21 +38,33 @@ export default function LoginForm({
                 <LoginFormHeader />
 
                 {/* INPUTS */}
-                <input
-                    type="text"
-                    placeholder="Usuario"
-                    value={username}
-                    onChange={(e) => onUsernameChange(e.target.value)}
-                    disabled={loading}
-                />
+                <div className="login-field">
+                    <label htmlFor="login-username">Usuario</label>
+                    <input
+                        id="login-username"
+                        name="username"
+                        type="text"
+                        autoComplete="username"
+                        placeholder="Escribe tu usuario"
+                        value={username}
+                        onChange={(e) => onUsernameChange(e.target.value)}
+                        disabled={loading}
+                    />
+                </div>
 
-                <input
-                    type="password"
-                    placeholder="Contraseña"
-                    value={password}
-                    onChange={(e) => onPasswordChange(e.target.value)}
-                    disabled={loading}
-                />
+                <div className="login-field">
+                    <label htmlFor="login-password">Contraseña</label>
+                    <input
+                        id="login-password"
+                        name="password"
+                        type="password"
+                        autoComplete="current-password"
+                        placeholder="Escribe tu contraseña"
+                        value={password}
+                        onChange={(e) => onPasswordChange(e.target.value)}
+                        disabled={loading}
+                    />
+                </div>
 
                 {/* ERROR */}
                 {error && (
