@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../../controllers/apiBaseUrl";
 
 export type DailyEvent = {
     event_number: number;
@@ -12,8 +13,6 @@ export function useDailyEvents() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [now, setNow] = useState(Date.now());
-
-    const API_BASE_URL = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         const loadEvent = async () => {

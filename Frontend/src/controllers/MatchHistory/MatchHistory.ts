@@ -1,10 +1,9 @@
 import type { formattedMatch } from "./MatchHistory.types";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 // =====================================================
 // API CONFIG
 // =====================================================
-const API_BASE_URL = import.meta.env.VITE_API_URL;
-
 // =====================================================
 // MATCH HISTORY SERVICE
 // =====================================================

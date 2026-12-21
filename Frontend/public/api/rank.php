@@ -33,6 +33,21 @@ try {
     exit;
 }
 
+// Populate demo users only on the ranking endpoint and discard the generator's
+// HTML output so the endpoint keeps returning valid JSON.
+$userCountResult = $conn->query("SELECT COUNT(*) AS total FROM users");
+if ($userCountResult) {
+    $userCount = $userCountResult->fetch_assoc();
+    if ((int)($userCount["total"] ?? 0) === 0) {
+        ob_start();
+        try {
+            require_once __DIR__ . "/generate_users.php";
+        } finally {
+            ob_end_clean();
+        }
+    }
+}
+
 $action = $_GET["action"] ?? "";
 
 /* =========================

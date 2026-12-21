@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/controllers/apiBaseUrl";
 
 import "../../../styles/userProfile/Dashboard-Left.css";
 import "../../../styles/userProfile/Dashboard-Right.css";
@@ -18,7 +19,6 @@ import {
     setCurrentUser,
 } from "@/controllers/userData";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 export default function DashboardRight({ navigate }: any) {
 

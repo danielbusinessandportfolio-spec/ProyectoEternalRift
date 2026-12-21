@@ -5,6 +5,7 @@ import "@/styles/Ranking/Ranking.grid_column-a.css";
 import "@/styles/Ranking/Ranking.grid_column-b.css";
 
 import { getPlayerStats } from "@/controllers/PlayerStats/hooks/usePlayerRewards";
+import { API_BASE_URL } from "@/controllers/apiBaseUrl";
 
 type Player = {
     position: number;
@@ -12,9 +13,6 @@ type Player = {
     level: number;
     wins: number;
 };
-
-const API_BASE_URL =
-    "https://coral-pigeon-832377.hostingersite.com/api/app.php";
 
 export default function RankingURL() {
     const [players, setPlayers] = useState<Player[]>([]);

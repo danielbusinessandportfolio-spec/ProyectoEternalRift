@@ -1,6 +1,5 @@
 import type { PlayerStatsData } from "@/controllers/PlayerStatus/playerStatus.constants";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 // =====================================================
 // GET PLAYER STATS (PRODUCTION SAFE + DEBUG)
